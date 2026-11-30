@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="324dp"
+    android:layout_height="300dp"
+    android:orientation="vertical"
+    android:paddingLeft="22dp"
+    android:paddingTop="10dp"
+    android:paddingRight="22dp"
+    android:paddingBottom="22dp"
+    android:background="@drawable/bg_channel_dialog">
+
+    <TextView
+        android:id="@+id/tvClose"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/prompt_semibold"
+        android:gravity="end"
+        android:includeFontPadding="false"
+        android:text="x"
+        android:textColor="@color/dialog_text"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="302dp"
+        android:layout_height="20dp"
+        android:layout_marginTop="24dp"
+        android:layout_gravity="center_horizontal"
+        android:gravity="center"
+        android:text="Select channel:"
+        android:textColor="@color/dialog_text"
+        android:textSize="16sp"
+        android:fontFamily="@font/outfit_bold"
+        android:letterSpacing="0.44"
+        android:includeFontPadding="false" />
+
+    <TextView
+        android:id="@+id/btnTailscale"
+        android:layout_width="214dp"
+        android:layout_height="38dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="50dp"
+        android:background="@drawable/bg_channel_option_active"
+        android:gravity="center"
+        android:text="Tailscale"
+        android:textColor="@android:color/white"
+        android:textSize="16sp"
+        android:fontFamily="@font/outfit_semibold"
+        android:letterSpacing="0.44"
+        android:includeFontPadding="false"
+        android:clickable="true"
+        android:focusable="true" />
+
+    <TextView
+        android:id="@+id/btnIpv6"
+        android:layout_width="214dp"
+        android:layout_height="36dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="28dp"
+        android:layout_marginBottom="24dp"
+        android:background="@drawable/bg_channel_option_inactive"
+        android:gravity="center"
+        android:text="IPv6"
+        android:textColor="@android:color/white"
+        android:textSize="16sp"
+        android:fontFamily="@font/outfit_semibold"
+        android:letterSpacing="0.44"
+        android:includeFontPadding="false"
+        android:clickable="true"
+        android:focusable="true" />
+
+</LinearLayout>

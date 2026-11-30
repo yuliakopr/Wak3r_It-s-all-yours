@@ -1,0 +1,11 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Basis-Theme: immer Dark, keine DayNight-Umschaltung -->
+    <style name="Base.Theme.Wak3r" parent="Theme.Material3.Dark.NoActionBar">
+        <!-- Fester schwarzer Hintergrund für alle Activities -->
+        <item name="android:windowBackground">@color/black</item>
+    </style>
+
+    <!-- App-Theme, das du im Manifest verwendest -->
+    <style name="Theme.Wak3r" parent="Base.Theme.Wak3r" />
+</resources>

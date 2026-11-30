@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- When ON -->
+    <item android:state_checked="true"
+        android:drawable="@drawable/btn_power_on" />
+
+    <!-- Default = OFF -->
+    <item android:drawable="@drawable/btn_power_off" />
+
+</selector>

@@ -1,0 +1,32 @@
+# === ANDROID STUDIO (Java app) ===
+.gradle/
+.idea/
+local.properties
+.DS_Store
+/build/
+.cxx/
+.externalNativeBuild/
+captures/
+*.iml
+*.apk
+*.ap_
+*.dex
+*.class
+*.log
+
+# === ARDUINO IDE (MCU code) ===
+*.hex
+*.elf
+*.bin*.eep
+*.ino.cpp
+*.ino.d
+*.ino.o
+/build/
+/out/
+
+# === VISUAL STUDIO CODE ===
+.vscode/
+
+myReadme.md
+
+

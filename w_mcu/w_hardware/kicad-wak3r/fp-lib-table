@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "kicad-wak3r")(type "KiCad")(uri "/home/eko/repos/wak3r_firmware/hardware/kicad-wak3r.pretty")(options "")(descr ""))
+)

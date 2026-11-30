@@ -1,0 +1,122 @@
+name: CI
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  firmware:
+    name: "MCU firmware"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Install PlatformIO
+        run: |
+          pip install --upgrade platformio
+
+      - name: Build firmware with PlatformIO
+        run: |
+          cd w_mcu/w_firmware/wak3r_c
+          pio run
+
+      - name: Publish firmware artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: wak3r_c-firmware
+          path: w_mcu/w_firmware/wak3r_c/.pio/build/**/*.bin
+          if-no-files-found: error
+          retention-days: 14
+
+  mobile_app:
+    name: "Android APK (assembleRelease)"
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: w_android
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'gradle'
+          
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      - name: Clear potentially corrupted Gradle cache files (optional recovery)
+        run: |
+          rm -f ~/.gradle/caches/*/fileHashes.bin 2>/dev/null || true
+          rm -f ~/.gradle/caches/*/transforms/.gradle-agent-instrumented.marker 2>/dev/null || true
+        continue-on-error: true
+
+      - name: Decode keystore
+        run: |
+          set -euo pipefail
+          OUT="${{ github.workspace }}/w_android/wak3r-release.keystore"
+
+          if [ -z "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" ]; then
+            echo "ANDROID_KEYSTORE_BASE64 secret is empty or not available."
+            exit 1
+          fi
+
+          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > "$OUT"
+          chmod 600 "$OUT"
+          ls -la "$OUT"
+          
+      - name: Run unit tests with parallel execution
+        run: ./gradlew test --no-daemon --parallel --max-workers=4 --build-cache
+
+      - name: Build Release APK (signed)
+        run: |
+          ./gradlew assembleRelease --no-daemon --build-cache --parallel \
+            -Pandroid.injected.signing.store.file="${{ github.workspace }}/w_android/wak3r-release.keystore" \
+            -Pandroid.injected.signing.store.password="${{ secrets.ANDROID_KEYSTORE_PASSWORD }}" \
+            -Pandroid.injected.signing.key.alias="${{ secrets.ANDROID_KEY_ALIAS }}" \
+            -Pandroid.injected.signing.key.password="${{ secrets.ANDROID_KEY_PASSWORD }}"
+
+      - name: Verify APK signature
+        run: |
+          OUT="${{ github.workspace }}/w_android/app/build/outputs/apk/release/"
+          ls -la "$OUT"
+          APK=$(ls "$OUT"*.apk | grep -v unsigned | head -n 1 || true)
+
+          if [ -z "$APK" ]; then
+            echo "No signed APK found (only unsigned output)."
+            exit 1
+          fi
+
+          echo "Verifying: $APK"
+          "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n 1)/apksigner" verify --verbose "$APK"
+        
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release-apk
+          path: ${{ github.workspace }}/w_android/app/build/outputs/apk/release/*.apk
+        
+        # Add release for end users (raw APK)
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/')  # Only on git tags
+        with:
+          files: ${{ github.workspace }}/w_android/app/build/outputs/apk/release/*.apk
