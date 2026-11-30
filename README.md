@@ -10,11 +10,32 @@ This is useful for reaching a Raspberry Pi that is not always-on, typically a ho
 
 ## Authors
 
-This project was created as a final thesis (Abschlussarbeit) at HTL Spengergasse (Vienna,Austria) in 2025/2026 by:
+Wak3r was developed as a diploma project (Diplomarbeit) at HTL Spengergasse (Vienna, Austria) in the academic year 2025/2026, under the supervision of Prof. Angela Stach and in cooperation with APA Tech.
 
-* Yulia Kopr
-* Ramona Hattinger
-* Didem Peker
+### Yulia Kopr — Project Lead & System Architecture
+- Project management and technical coordination
+- System architecture and component integration
+- Raspberry Pi infrastructure and Linux system administration
+- Networking (Tailscale, IPv6, SSH)
+- System hardening and security
+- Systemd services and automation
+- CI/CD with GitHub Actions
+- Android application UI/UX design
+- Circuit design and hardware implementation
+- Technical documentation
+
+### Ramona Hattinger — Android Development
+- Android application development
+- User interface and application logic
+
+### Didem Peker — Embedded Systems
+- Microcontroller firmware development
+- GSM module integration
+
+### Additional Contributions
+
+- Eva Kopalova — Circuit design and hardware implementation
+  in collaboration with Yulia Kopr.
 
 Copyright © 2025–2026 Yulia Kopr, Ramona Hattinger, Didem Peker.
 
