@@ -8,7 +8,7 @@ An Android app sends an SMS command to a SIM800L GSM module wired to an ESP8266 
 
 This is useful for reaching a Raspberry Pi that is not always-on, typically a home server. 
 
-## Authors
+## Authors & Contributions
 
 Wak3r was developed as a diploma project (Diplomarbeit) at HTL Spengergasse (Vienna, Austria) in the academic year 2025/2026, under the supervision of Prof. Angela Stach and in cooperation with APA Tech.
 
@@ -18,10 +18,10 @@ Wak3r was developed as a diploma project (Diplomarbeit) at HTL Spengergasse (Vie
 - Raspberry Pi infrastructure and Linux system administration
 - Networking (Tailscale, IPv6, SSH)
 - System hardening and security
-- Systemd services and automation
+- systemd services and automation
 - CI/CD with GitHub Actions
 - Android application UI/UX design
-- Circuit design and hardware implementation
+- Circuit design and hardware implementation (in collaboration with Eva Kopalova)
 - Technical documentation
 
 ### Ramona Hattinger — Android Development
@@ -55,9 +55,9 @@ Copyright © 2025–2026 Yulia Kopr, Ramona Hattinger, Didem Peker.
 
 To set up the solution, go sequentially over the documentation as referenced below.
 
-### Circuit with MCU Setup
+### Hardware and MCU Setup
 
-First you need to setup the MCU with the SIM module which will be connected to the Raspberry Pi and flash the configured firmware to the MCU:
+First, set up the MCU with the SIM module which will be connected to the Raspberry Pi and flash the configured firmware to the MCU:
 
 * To set up the hardware, follow instructions in [w_docs/mcu/README_hardware_setup.md](w_docs/mcu/README_hardware_setup.md).
 * To configure and flash the firmware, follow instructions in [w_docs/mcu/README_firmware_build.md](w_docs/mcu/README_firmware_build.md).
@@ -68,19 +68,19 @@ Once the hardware with firmware is ready and connected to the Raspberry Pi, prep
 
 See [w_docs/infra/README_infra_setup.md](w_docs/infra/README_infra_setup.md) for the full walkthrough — it covers OS installation, SSH key hardening, optional firewall/Fail2Ban setup, and installing the Wak3r-specific systemd services under `w_infra/scripts/`.
 
-#### Android app
+### Android App
 
 Once you have flashed the firmware and prepared your Raspberry Pi, set up the Android application on your phone. Follow the instructions in [w_docs/android/README_install_from_artifact.md](w_docs/android/README_install_from_artifact.md).
 
 ### Test Setup
 
-Use the Android app to power on and off you Raspberry pi:
+Use the Android app to power your Raspberry Pi on and off.
 
 1. Tap **ON** in the app — it sends an SMS to the MCU, which powers on the Pi and replies with the available connection types.
 2. Pick a connection method (Tailscale or IPv6) — the app opens Tailscale if needed, then hands off to ConnectBot for the SSH session.
 3. When you're done, either use SSH to shut the Pi down, or tap **OFF** in the app to send the shutdown SMS.
 
-For further details refer to the documentation in w_docs folder.
+For further details, refer to the documentation in the `w_docs/` directory.
 
 ## License
 Wak3r is an open-source project licensed under the GNU General Public License v3.0 (GPL-3.0).
@@ -105,4 +105,5 @@ The original rights holders retain their applicable rights in these elements.
 
 ## Contact & Collaboration
 
-For inquiries, feedback, or collaboration opportunities, contact us at wak3r_project@proton.me
+For inquiries, feedback, or collaboration opportunities,
+contact us at [wak3r_project@proton.me](mailto:wak3r_project@proton.me).
