@@ -87,7 +87,7 @@ Wak3r is an open-source project licensed under the GNU General Public License v3
 
 The license covers the original software components developed for Wak3r:
 
-* Android application (Java)
+* Android application 
 
 * MCU firmware
 
